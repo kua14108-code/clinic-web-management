@@ -1,0 +1,42 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Navbar } from "./components/Navbar";
+import { AuthProvider } from "./context/authContext";
+import { ProtectedRoute } from "./routes";
+import { TaskProvider } from "./context/tasksContext";
+
+import HomePage from "./pages/HomePage";
+import RegisterPage from "./pages/RegisterPage";
+import { LoginPage } from "./pages/LoginPage";
+import { TasksPage } from "./pages/TasksPage";
+import { TaskFormPage } from "./pages/TaskFormPage";
+
+function App() {
+  return (
+    <AuthProvider>
+      <TaskProvider>
+        <BrowserRouter>
+          <main className="container mx-auto px-10 md:px-0">
+            <Navbar />
+
+            <Routes>
+              {/* Public pages */}
+              <Route path="/" element={<HomePage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+
+              {/* Protected pages */}
+              <Route element={<ProtectedRoute />}>
+                <Route path="/appointments" element={<TasksPage />} />
+                <Route path="/appointments/new" element={<TaskFormPage />} />
+                <Route path="/appointments/:id" element={<TaskFormPage />} />
+              </Route>
+            </Routes>
+          </main>
+        </BrowserRouter>
+      </TaskProvider>
+    </AuthProvider>
+  );
+}
+
+export default App;
+

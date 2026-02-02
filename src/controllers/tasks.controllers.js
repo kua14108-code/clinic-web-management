@@ -60,3 +60,34 @@ export const getTask = async (req, res) => {
     return res.status(500).json({ message: error.message });
   }
 };
+/**
+ * AGGREGATION: TASK STATISTICS BY STATUS
+ * MongoDB Aggregation Pipeline
+ */
+export const getTaskStats = async (req, res) => {
+  try {
+    const stats = await Task.aggregate([
+      {
+        // only tasks of current user
+        $match: {
+          user: req.user.id
+        }
+      },
+      {
+        // group tasks by status
+        $group: {
+          _id: "$status",
+          totalTasks: { $sum: 1 }
+        }
+      },
+      {
+        // sort by count
+        $sort: { totalTasks: -1 }
+      }
+    ]);
+
+    res.json(stats);
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};

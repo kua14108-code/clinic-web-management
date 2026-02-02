@@ -1,35 +1,74 @@
 # Clinic Web App
 
-## Appointment Management System
+## Project Overview
 
-Clinic Web App is a web application for managing clinic appointments.
-The project is developed as a full-stack MERN application using MongoDB, Express, React, and Node.js.
+Clinic Web App is a full-stack web application developed as part of the **Advanced Databases (NoSQL)** course.
+The main goal of the project is to demonstrate practical usage of **MongoDB** as a NoSQL database, including
+CRUD operations, aggregation pipelines, indexing, and authentication.
 
-## Features
-- User authentication (JWT)
-- Create, edit, delete appointments
-- Secure backend API
-- MongoDB database integration
-- Responsive frontend interface
+The application allows users to manage tasks (appointments) with secure access and data isolation per user.
+The project is implemented using the **MERN stack**.
 
-## Technologies
-- MongoDB
+---
+
+## System Architecture
+
+The application follows a **client-server architecture**:
+
+- **Frontend**: React
+- **Backend**: Node.js + Express
+- **Database**: MongoDB
+- **Authentication**: JWT stored in HTTP-only cookies
+
+The frontend communicates with the backend through a RESTful API.
+The backend handles business logic, authentication, and database operations.
+
+---
+
+## Technologies Used
+
+- MongoDB (NoSQL database)
 - Express.js
 - React
 - Node.js
+- Mongoose
 - JWT Authentication
+- Axios
 
-## Project Structure
+---
 
-- client/ — frontend (React)
-- src/ — backend (Express, API, MongoDB)
-- requests/ — API request examples
-- .env — environment variables
-- README.md — project documentation
+## Database Schema Description
 
-## Installation
+### User Collection
 
-### Backend
-```sh
-npm install
-npm run dev
+```json
+{
+  "_id": "ObjectId",
+  "username": "String",
+  "email": "String",
+  "password": "Hashed String"
+}
+## API Documentation
+## Authentication Endpoints
+
+POST /register – Register a new user
+
+POST /login – User login
+
+POST /logout – User logout
+
+GET /verify – Verify authentication token
+
+## Task Endpoints 
+
+GET /tasks – Get all user tasks
+
+POST /tasks – Create a new task
+
+GET /tasks/:id – Get task by ID
+
+PUT /tasks/:id – Update task
+
+DELETE /tasks/:id – Delete task
+
+GET /tasks-stats – Aggregation endpoint (task statistics by status)
